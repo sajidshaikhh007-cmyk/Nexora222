@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.55;
+  background-color: #111315;
+  color: #E8EEF2;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.section-heading {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.card-title {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.body-copy {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.header-gradient {
+  background: linear-gradient(135deg, #191C1F 0%, #252A2E 100%);
+  border: 1px solid #343A40;
+}
+
+.section-header-gradient {
+  background: linear-gradient(90deg, #10A37F 0%, #0E8F6F 100%);
+}
+
+.sidebar-item {
+  @apply flex items-center gap-3 px-4 py-2.5 rounded-xl cursor-pointer transition-all duration-200 font-medium text-sm;
+  font-family: 'Inter', sans-serif;
+}
+.sidebar-item:hover {
+  background-color: #252A2E;
+  color: #E8EEF2;
+}
+.sidebar-item.active {
+  background-color: #252A2E;
+  color: #E8EEF2;
+  font-weight: 600;
+  border-left: 3px solid #10A37F;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #111315; }
+::-webkit-scrollbar-thumb { background: #343A40; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #4B535B; }
+
+.card {
+  @apply rounded-2xl border p-4 sm:p-5 transition-all duration-200 min-w-0;
+}
+.card-light,
+.card-dark {
+  background-color: #252A2E;
+  border-color: #343A40;
+  color: #E8EEF2;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* GPT Graphite unified surface overrides across Roster, Alerts & Chat */
+.dark .bg-gray-950 { background-color: #111315 !important; }
+.dark .bg-gray-900 { background-color: #252A2E !important; }
+.dark .bg-gray-800 { background-color: #191C1F !important; }
+.dark .bg-gray-800\/50 { background-color: rgba(25, 28, 31, 0.7) !important; }
+.dark .border-gray-800,
+.dark .border-gray-700 { border-color: #343A40 !important; }
+.dark .text-white { color: #E8EEF2 !important; }
+.dark .text-gray-300 { color: #CBD5E1 !important; }
+.dark .text-gray-400,
+.dark .text-gray-500 { color: #9AA5B1 !important; }

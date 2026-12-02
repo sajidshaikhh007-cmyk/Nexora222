@@ -1,0 +1,254 @@
+[
+  {
+    "name": "Aarav Sharma",
+    "role": "Software Engineer",
+    "department": "Engineering",
+    "email": "aarav.sharma@nexora.com",
+    "phone": "+91-9876543210",
+    "shift_preference": "morning",
+    "max_hours_per_week": 40,
+    "skills": ["Python", "FastAPI", "Docker"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": true, "Friday": true, "Saturday": false, "Sunday": false
+    }
+  },
+  {
+    "name": "Priya Nair",
+    "role": "HR Manager",
+    "department": "HR",
+    "email": "priya.nair@nexora.com",
+    "phone": "+91-9876543211",
+    "shift_preference": "morning",
+    "max_hours_per_week": 40,
+    "skills": ["Recruitment", "Payroll", "Employee Relations"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": true, "Friday": true, "Saturday": false, "Sunday": false
+    }
+  },
+  {
+    "name": "Rohan Mehta",
+    "role": "Operations Lead",
+    "department": "Operations",
+    "email": "rohan.mehta@nexora.com",
+    "phone": "+91-9876543212",
+    "shift_preference": "afternoon",
+    "max_hours_per_week": 40,
+    "skills": ["Logistics", "Supply Chain", "Process Improvement"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": false,
+      "Thursday": true, "Friday": true, "Saturday": true, "Sunday": false
+    }
+  },
+  {
+    "name": "Sneha Iyer",
+    "role": "Sales Executive",
+    "department": "Sales",
+    "email": "sneha.iyer@nexora.com",
+    "phone": "+91-9876543213",
+    "shift_preference": "morning",
+    "max_hours_per_week": 45,
+    "skills": ["CRM", "Lead Generation", "Negotiation"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": true, "Friday": true, "Saturday": true, "Sunday": false
+    }
+  },
+  {
+    "name": "Vikram Patel",
+    "role": "Financial Analyst",
+    "department": "Finance",
+    "email": "vikram.patel@nexora.com",
+    "phone": "+91-9876543214",
+    "shift_preference": "morning",
+    "max_hours_per_week": 40,
+    "skills": ["Excel", "Financial Modeling", "Forecasting"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": true, "Friday": true, "Saturday": false, "Sunday": false
+    }
+  },
+  {
+    "name": "Ananya Reddy",
+    "role": "UI/UX Designer",
+    "department": "Design",
+    "email": "ananya.reddy@nexora.com",
+    "phone": "+91-9876543215",
+    "shift_preference": "morning",
+    "max_hours_per_week": 40,
+    "skills": ["Figma", "Adobe XD", "Prototyping"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": false, "Friday": true, "Saturday": false, "Sunday": false
+    }
+  },
+  {
+    "name": "Karan Joshi",
+    "role": "DevOps Engineer",
+    "department": "Engineering",
+    "email": "karan.joshi@nexora.com",
+    "phone": "+91-9876543216",
+    "shift_preference": "night",
+    "max_hours_per_week": 40,
+    "skills": ["Kubernetes", "CI/CD", "AWS"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": true, "Friday": true, "Saturday": true, "Sunday": false
+    }
+  },
+  {
+    "name": "Meera Krishnan",
+    "role": "HR Recruiter",
+    "department": "HR",
+    "email": "meera.krishnan@nexora.com",
+    "phone": "+91-9876543217",
+    "shift_preference": "morning",
+    "max_hours_per_week": 38,
+    "skills": ["Talent Acquisition", "Interviewing", "HRIS"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": true, "Friday": false, "Saturday": false, "Sunday": false
+    }
+  },
+  {
+    "name": "Arjun Singh",
+    "role": "Operations Analyst",
+    "department": "Operations",
+    "email": "arjun.singh@nexora.com",
+    "phone": "+91-9876543218",
+    "shift_preference": "afternoon",
+    "max_hours_per_week": 40,
+    "skills": ["Data Analysis", "ERP", "Inventory Management"],
+    "availability": {
+      "Monday": true, "Tuesday": false, "Wednesday": true,
+      "Thursday": true, "Friday": true, "Saturday": true, "Sunday": false
+    }
+  },
+  {
+    "name": "Divya Kapoor",
+    "role": "Sales Manager",
+    "department": "Sales",
+    "email": "divya.kapoor@nexora.com",
+    "phone": "+91-9876543219",
+    "shift_preference": "morning",
+    "max_hours_per_week": 45,
+    "skills": ["Sales Strategy", "Team Management", "CRM"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": true, "Friday": true, "Saturday": false, "Sunday": false
+    }
+  },
+  {
+    "name": "Rahul Verma",
+    "role": "Full Stack Developer",
+    "department": "Engineering",
+    "email": "rahul.verma@nexora.com",
+    "phone": "+91-9876543220",
+    "shift_preference": "morning",
+    "max_hours_per_week": 40,
+    "skills": ["React", "Node.js", "PostgreSQL"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": true, "Friday": true, "Saturday": false, "Sunday": false
+    }
+  },
+  {
+    "name": "Pooja Desai",
+    "role": "Accountant",
+    "department": "Finance",
+    "email": "pooja.desai@nexora.com",
+    "phone": "+91-9876543221",
+    "shift_preference": "morning",
+    "max_hours_per_week": 40,
+    "skills": ["Tally", "GST", "Bookkeeping"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": true, "Friday": true, "Saturday": false, "Sunday": false
+    }
+  },
+  {
+    "name": "Nikhil Gupta",
+    "role": "Graphic Designer",
+    "department": "Design",
+    "email": "nikhil.gupta@nexora.com",
+    "phone": "+91-9876543222",
+    "shift_preference": "afternoon",
+    "max_hours_per_week": 40,
+    "skills": ["Illustrator", "Photoshop", "Branding"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": true, "Friday": false, "Saturday": true, "Sunday": false
+    }
+  },
+  {
+    "name": "Kavitha Rajan",
+    "role": "Data Scientist",
+    "department": "Engineering",
+    "email": "kavitha.rajan@nexora.com",
+    "phone": "+91-9876543223",
+    "shift_preference": "morning",
+    "max_hours_per_week": 40,
+    "skills": ["Machine Learning", "Python", "TensorFlow"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": false,
+      "Thursday": true, "Friday": true, "Saturday": false, "Sunday": false
+    }
+  },
+  {
+    "name": "Suresh Pillai",
+    "role": "Logistics Coordinator",
+    "department": "Operations",
+    "email": "suresh.pillai@nexora.com",
+    "phone": "+91-9876543224",
+    "shift_preference": "night",
+    "max_hours_per_week": 48,
+    "skills": ["Freight Management", "Warehousing", "SAP"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": true, "Friday": true, "Saturday": true, "Sunday": false
+    }
+  },
+  {
+    "name": "Nisha Agarwal",
+    "role": "Business Analyst",
+    "department": "Finance",
+    "email": "nisha.agarwal@nexora.com",
+    "phone": "+91-9876543225",
+    "shift_preference": "morning",
+    "max_hours_per_week": 40,
+    "skills": ["Power BI", "SQL", "Requirements Gathering"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": false, "Friday": true, "Saturday": false, "Sunday": false
+    }
+  },
+  {
+    "name": "Aditya Bose",
+    "role": "Sales Representative",
+    "department": "Sales",
+    "email": "aditya.bose@nexora.com",
+    "phone": "+91-9876543226",
+    "shift_preference": "afternoon",
+    "max_hours_per_week": 40,
+    "skills": ["Cold Calling", "Presentation", "Client Management"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": true, "Friday": true, "Saturday": true, "Sunday": false
+    }
+  },
+  {
+    "name": "Lakshmi Venkatesh",
+    "role": "Product Designer",
+    "department": "Design",
+    "email": "lakshmi.venkatesh@nexora.com",
+    "phone": "+91-9876543227",
+    "shift_preference": "morning",
+    "max_hours_per_week": 40,
+    "skills": ["User Research", "Wireframing", "Design Systems"],
+    "availability": {
+      "Monday": true, "Tuesday": true, "Wednesday": true,
+      "Thursday": true, "Friday": true, "Saturday": false, "Sunday": false
+    }
+  }
+]

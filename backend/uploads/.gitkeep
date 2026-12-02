@@ -1,0 +1,2 @@
+# This directory is used for uploaded employee data files (JSON/CSV).
+# Files placed here are processed via the /api/employees/upload endpoint.
