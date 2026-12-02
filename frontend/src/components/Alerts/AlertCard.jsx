@@ -79,12 +79,14 @@ export default function AlertCard({ alert, dark, onMarkRead, onDelete }) {
             <CheckCheck className="w-3.5 h-3.5" /> Mark Read
           </button>
         )}
-        <button
-          onClick={() => onDelete(alert.id)}
-          className="flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg font-medium bg-red-50 text-red-500 hover:bg-red-100 transition-colors"
-        >
-          <Trash2 className="w-3.5 h-3.5" /> Delete
-        </button>
+        {onDelete && (
+          <button
+            onClick={() => onDelete(alert.id)}
+            className="flex items-center gap-1 text-xs px-3 py-1.5 rounded-lg font-medium bg-red-50 text-red-500 hover:bg-red-100 transition-colors"
+          >
+            <Trash2 className="w-3.5 h-3.5" /> Delete
+          </button>
+        )}
       </div>
     </div>
   )

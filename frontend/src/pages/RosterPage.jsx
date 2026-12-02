@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Plus, Upload, RefreshCw, Users, CalendarRange, List } from 'lucide-react'
+import { Plus, Upload, RefreshCw, Users, CalendarRange, List, Lock } from 'lucide-react'
 import clsx from 'clsx'
 import toast from 'react-hot-toast'
 import { employeesApi, rosterApi } from '../api/client'
+import { useAuth } from '../context/AuthContext'
 import EmployeeTable from '../components/Roster/EmployeeTable'
 import EmployeeForm from '../components/Roster/EmployeeForm'
 import UploadModal from '../components/Roster/UploadModal'
@@ -16,6 +17,8 @@ const TABS = [
 ]
 
 export default function RosterPage({ dark }) {
+  const { hasRole } = useAuth()
+  const canManage = hasRole('admin', 'manager')
   const [tab, setTab] = useState('employees')
 
   // Employees state
@@ -166,18 +169,26 @@ export default function RosterPage({ dark }) {
               Employees <span className={clsx('text-sm font-normal ml-1', dark ? 'text-gray-400' : 'text-gray-500')}>({employees.length} total)</span>
             </h2>
             <div className="flex gap-2">
-              <button
-                onClick={() => { setEditEmp(null); setShowForm(true) }}
-                className="flex items-center gap-2 px-4 py-2 bg-primary-500 text-white rounded-xl text-sm font-semibold hover:bg-primary-600 transition-colors"
-              >
-                <Plus className="w-4 h-4" /> Add Employee
-              </button>
-              <button
-                onClick={() => setShowUpload(true)}
-                className={clsx('flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-colors border', dark ? 'border-gray-700 text-gray-300 hover:bg-gray-800' : 'border-gray-200 text-gray-600 hover:bg-gray-50')}
-              >
-                <Upload className="w-4 h-4" /> Upload CSV/JSON
-              </button>
+              {canManage ? (
+                <>
+                  <button
+                    onClick={() => { setEditEmp(null); setShowForm(true) }}
+                    className="flex items-center gap-2 px-4 py-2 bg-primary-500 text-white rounded-xl text-sm font-semibold hover:bg-primary-600 transition-colors"
+                  >
+                    <Plus className="w-4 h-4" /> Add Employee
+                  </button>
+                  <button
+                    onClick={() => setShowUpload(true)}
+                    className={clsx('flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-colors border', dark ? 'border-gray-700 text-gray-300 hover:bg-gray-800' : 'border-gray-200 text-gray-600 hover:bg-gray-50')}
+                  >
+                    <Upload className="w-4 h-4" /> Upload CSV/JSON
+                  </button>
+                </>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300">
+                  <Lock className="w-3.5 h-3.5" /> Read-only view (Manager/Admin required to modify)
+                </span>
+              )}
               <button
                 onClick={fetchEmployees}
                 className={clsx('p-2 rounded-xl transition-colors border', dark ? 'border-gray-700 text-gray-400 hover:bg-gray-800' : 'border-gray-200 text-gray-500 hover:bg-gray-50')}
@@ -190,8 +201,8 @@ export default function RosterPage({ dark }) {
             employees={employees}
             dark={dark}
             loading={empLoading}
-            onEdit={(e) => { setEditEmp(e); setShowForm(true) }}
-            onDelete={handleDelete}
+            onEdit={canManage ? (e) => { setEditEmp(e); setShowForm(true) } : undefined}
+            onDelete={canManage ? handleDelete : undefined}
           />
         </div>
       )}
@@ -247,11 +258,11 @@ export default function RosterPage({ dark }) {
             </div>
             <button
               onClick={handleGenerate}
-              disabled={generating}
+              disabled={generating || !canManage}
               className="flex items-center gap-2 px-6 py-2.5 bg-primary-500 text-white rounded-xl text-sm font-semibold hover:bg-primary-600 transition-colors disabled:opacity-50"
             >
-              <CalendarRange className="w-4 h-4" />
-              {generating ? 'Generating...' : 'Generate Roster'}
+              {canManage ? <CalendarRange className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
+              {!canManage ? 'Manager / Admin Required to Generate' : generating ? 'Generating...' : 'Generate Roster'}
             </button>
           </div>
 

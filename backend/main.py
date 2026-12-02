@@ -5,12 +5,14 @@ import json
 import os
 
 from database import database, init_db
-from routers import employees, roster, alerts, chat, dashboard
+from routers import employees, roster, alerts, chat, dashboard, auth
+from services.auth_service import seed_default_auth_users
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await database.connect()
     await init_db()
+    await seed_default_auth_users()
     # Seed sample employees if DB is empty
     count = await database.fetch_one("SELECT COUNT(*) as cnt FROM employees")
     if count["cnt"] == 0:
@@ -50,6 +52,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+app.include_router(auth.router)
 app.include_router(employees.router)
 app.include_router(roster.router)
 app.include_router(alerts.router)

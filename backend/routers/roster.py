@@ -1,14 +1,15 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
 from typing import List
 import json
 from database import database
 from models import RosterRequest
 from services.roster_service import generate_roster
+from services.auth_service import get_current_user, require_roles
 
 router = APIRouter(prefix="/api/roster", tags=["roster"])
 
 @router.post("/generate")
-async def create_roster(req: RosterRequest):
+async def create_roster(req: RosterRequest, _user: dict = Depends(require_roles("admin", "manager"))):
     if req.employee_ids:
         query = f"SELECT * FROM employees WHERE id IN ({','.join(map(str, req.employee_ids))})"
     else:
@@ -40,7 +41,7 @@ async def create_roster(req: RosterRequest):
     return result
 
 @router.get("/schedules")
-async def get_schedules(week_start: str = None):
+async def get_schedules(week_start: str = None, _user: dict = Depends(get_current_user)):
     if week_start:
         rows = await database.fetch_all(
             "SELECT s.*, e.name, e.role, e.department FROM schedules s JOIN employees e ON s.employee_id = e.id WHERE s.week_start = :week_start",
@@ -53,6 +54,6 @@ async def get_schedules(week_start: str = None):
     return [dict(r) for r in rows]
 
 @router.get("/weeks")
-async def get_scheduled_weeks():
+async def get_scheduled_weeks(_user: dict = Depends(get_current_user)):
     rows = await database.fetch_all("SELECT DISTINCT week_start FROM schedules ORDER BY week_start DESC")
     return [r["week_start"] for r in rows]

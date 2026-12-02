@@ -1,4 +1,4 @@
-from fastapi import APIRouter, UploadFile, File, HTTPException
+from fastapi import APIRouter, UploadFile, File, HTTPException, Depends
 from typing import List, Optional
 import json
 import csv
@@ -6,6 +6,7 @@ import io
 import uuid
 from database import database
 from models import EmployeeCreate, EmployeeUpdate
+from services.auth_service import get_current_user, require_roles
 
 router = APIRouter(prefix="/api/employees", tags=["employees"])
 
@@ -20,7 +21,7 @@ def normalize_availability(avail):
     return {day: True for day in DAYS}
 
 @router.get("/")
-async def get_employees():
+async def get_employees(_user: dict = Depends(get_current_user)):
     query = "SELECT * FROM employees ORDER BY created_at DESC"
     rows = await database.fetch_all(query)
     result = []
@@ -32,7 +33,7 @@ async def get_employees():
     return result
 
 @router.post("/")
-async def create_employee(emp: EmployeeCreate):
+async def create_employee(emp: EmployeeCreate, _user: dict = Depends(require_roles("admin", "manager"))):
     email = (emp.email or "").strip() or f"{emp.name.lower().replace(' ', '.')}.{uuid.uuid4().hex[:6]}@nexora.com"
     avail = normalize_availability(emp.availability)
     query = """
@@ -54,7 +55,7 @@ async def create_employee(emp: EmployeeCreate):
     return {"id": emp_id, **emp.dict(), "email": email, "availability": avail}
 
 @router.put("/{employee_id}")
-async def update_employee(employee_id: int, emp: EmployeeUpdate):
+async def update_employee(employee_id: int, emp: EmployeeUpdate, _user: dict = Depends(require_roles("admin", "manager"))):
     updates = {k: v for k, v in emp.dict().items() if v is not None}
     if "skills" in updates:
         updates["skills"] = json.dumps(updates["skills"])
@@ -68,12 +69,12 @@ async def update_employee(employee_id: int, emp: EmployeeUpdate):
     return {"message": "Updated successfully"}
 
 @router.delete("/{employee_id}")
-async def delete_employee(employee_id: int):
+async def delete_employee(employee_id: int, _user: dict = Depends(require_roles("admin", "manager"))):
     await database.execute("DELETE FROM employees WHERE id = :id", {"id": employee_id})
     return {"message": "Deleted"}
 
 @router.post("/upload")
-async def upload_employees(file: UploadFile = File(...)):
+async def upload_employees(file: UploadFile = File(...), _user: dict = Depends(require_roles("admin", "manager"))):
     contents = await file.read()
     added = 0
     if file.filename.endswith(".json"):

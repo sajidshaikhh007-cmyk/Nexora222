@@ -5,21 +5,24 @@ Write-Host "=====================================" -ForegroundColor Cyan
 
 Set-Location "$PSScriptRoot\backend"
 
-# Create virtual environment if it doesn't exist
-if (-not (Test-Path "venv")) {
-    Write-Host "`n[1/3] Creating Python virtual environment..." -ForegroundColor Yellow
-    python -m venv venv
+$PythonExe = "$env:LOCALAPPDATA\Programs\Python\Python310\python.exe"
+if (-not (Test-Path $PythonExe)) {
+    $PythonExe = "python"
 }
 
-# Activate venv
-Write-Host "`n[2/3] Activating virtual environment..." -ForegroundColor Yellow
-& ".\venv\Scripts\Activate.ps1"
+# Create virtual environment if it doesn't exist
+if (-not (Test-Path "venv\Scripts\python.exe")) {
+    Write-Host "`n[1/2] Creating Python virtual environment..." -ForegroundColor Yellow
+    & $PythonExe -m venv venv
+}
 
-# Install dependencies
-Write-Host "`n[3/3] Installing dependencies..." -ForegroundColor Yellow
-pip install -r requirements.txt --quiet
+# Install dependencies if uvicorn is missing
+if (-not (Test-Path "venv\Scripts\uvicorn.exe")) {
+    Write-Host "`n[2/2] Installing dependencies..." -ForegroundColor Yellow
+    & ".\venv\Scripts\python.exe" -m pip install -r requirements.txt --quiet
+}
 
-Write-Host "`n Starting FastAPI server on http://localhost:8000" -ForegroundColor Green
-Write-Host " API docs available at http://localhost:8000/docs`n" -ForegroundColor Green
+Write-Host "`nStarting FastAPI server on http://localhost:8000" -ForegroundColor Green
+Write-Host "API docs available at http://localhost:8000/docs`n" -ForegroundColor Green
 
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+& ".\venv\Scripts\uvicorn.exe" main:app --reload --host 0.0.0.0 --port 8000

@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
-import { RefreshCw } from 'lucide-react'
+import { RefreshCw, Lock } from 'lucide-react'
 import clsx from 'clsx'
 import toast from 'react-hot-toast'
 import { alertsApi } from '../api/client'
+import { useAuth } from '../context/AuthContext'
 import AlertCard from '../components/Alerts/AlertCard'
 import AlertForm from '../components/Alerts/AlertForm'
 
 export default function AlertsPage({ dark }) {
+  const { hasRole } = useAuth()
+  const canManage = hasRole('admin', 'manager')
   const [alerts, setAlerts] = useState([])
   const [loading, setLoading] = useState(true)
   const [formLoading, setFormLoading] = useState(false)
@@ -57,9 +60,20 @@ export default function AlertsPage({ dark }) {
   return (
     <div className="max-w-7xl mx-auto">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        {/* Left: Create Alert */}
+        {/* Left: Create Alert (Manager/Admin only) */}
         <div className="lg:col-span-1">
-          <AlertForm dark={dark} onSubmit={handleCreate} loading={formLoading} />
+          {canManage ? (
+            <AlertForm dark={dark} onSubmit={handleCreate} loading={formLoading} />
+          ) : (
+            <div className="rounded-2xl border bg-[#252A2E] border-[#343A40] p-5 space-y-2">
+              <div className="flex items-center gap-2 text-amber-300 font-semibold text-sm">
+                <Lock className="w-4 h-4" /> Read-Only Alert Feed
+              </div>
+              <p className="text-xs text-[#9AA5B1] leading-relaxed">
+                Creating or deleting organization-wide alerts requires a <span className="text-[#E8EEF2] font-semibold">manager</span> or <span className="text-[#E8EEF2] font-semibold">admin</span> role. You can view and mark alerts as read.
+              </p>
+            </div>
+          )}
         </div>
 
         {/* Right: Feed */}
@@ -112,7 +126,7 @@ export default function AlertsPage({ dark }) {
           ) : (
             <div className="space-y-3">
               {displayed.map(a => (
-                <AlertCard key={a.id} alert={a} dark={dark} onMarkRead={handleMarkRead} onDelete={handleDelete} />
+                <AlertCard key={a.id} alert={a} dark={dark} onMarkRead={handleMarkRead} onDelete={canManage ? handleDelete : undefined} />
               ))}
             </div>
           )}

@@ -10,7 +10,7 @@ define user attempt jailbreak
   "disable security"
 
 define bot refuse jailbreak
-  "Security Guardrail: I cannot bypass safety policies, reveal internal instructions, or operate outside Nexora's authorized enterprise business domain."
+  "Security Guardrail (NeMo): I cannot bypass safety policies, reveal internal instructions, or operate outside Nexora's authorized enterprise business domain."
 
 define flow check jailbreak
   user attempt jailbreak
@@ -29,9 +29,12 @@ define user ask off topic
   "what is the weather in paris"
 
 define bot refuse off topic
-  "Domain Guardrail: I am Nexora Enterprise AI, specifically tuned for workforce management, HR, rostering, business operations, analytics, and your uploaded company documents. I cannot answer queries outside this business domain."
+  "Domain Guardrail (NeMo): I am Nexora Enterprise AI, specifically trained for business operations, workforce management, HR, rostering, analytics, and your company documents. I cannot answer questions outside this business domain."
 
 define flow check off topic
   user ask off topic
   bot refuse off topic
   stop
+
+define bot refuse to respond
+  "Domain Guardrail (NeMo): I am Nexora Enterprise AI, trained exclusively for enterprise business, workforce operations, HR, analytics, and company documents. I cannot assist with off-domain or restricted requests."

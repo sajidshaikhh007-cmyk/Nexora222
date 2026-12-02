@@ -46,3 +46,25 @@ class ChatMessage(BaseModel):
 
 class ChatSessionCreate(BaseModel):
     session_id: str
+
+
+class AuthRegisterRequest(BaseModel):
+    email: str
+    password: str
+    full_name: str
+    employee_id: str
+    role: str = "employee"
+
+
+class AuthLoginRequest(BaseModel):
+    email: str
+    password: str
+
+
+class ProfileUpdateRequest(BaseModel):
+    full_name: Optional[str] = None
+    employee_id: Optional[str] = None
+
+
+class RoleUpdateRequest(BaseModel):
+    role: str

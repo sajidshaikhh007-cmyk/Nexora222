@@ -51,6 +51,7 @@ async def init_db():
             CREATE TABLE IF NOT EXISTS chat_sessions (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 session_id TEXT UNIQUE NOT NULL,
+                title TEXT DEFAULT 'New Business Chat',
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
@@ -62,7 +63,41 @@ async def init_db():
                 content TEXT NOT NULL,
                 sources TEXT DEFAULT '[]',
                 fallback_used INTEGER DEFAULT 0,
+                guardrail_blocked INTEGER DEFAULT 0,
+                retrieval_score REAL DEFAULT 0.0,
                 created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             )
         """)
+        # Safe migrations for existing SQLite databases
+        for alter_sql in [
+            "ALTER TABLE chat_sessions ADD COLUMN title TEXT DEFAULT 'New Business Chat'",
+            "ALTER TABLE chat_messages ADD COLUMN guardrail_blocked INTEGER DEFAULT 0",
+            "ALTER TABLE chat_messages ADD COLUMN retrieval_score REAL DEFAULT 0.0",
+        ]:
+            try:
+                await db.execute(alter_sql)
+            except Exception:
+                pass
+
+        await db.execute("""
+            CREATE TABLE IF NOT EXISTS auth_users (
+                id TEXT PRIMARY KEY,
+                email TEXT UNIQUE NOT NULL,
+                password_hash TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+        await db.execute("""
+            CREATE TABLE IF NOT EXISTS profiles (
+                id TEXT PRIMARY KEY,
+                full_name TEXT NOT NULL,
+                employee_id TEXT UNIQUE,
+                role TEXT NOT NULL DEFAULT 'employee',
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (id) REFERENCES auth_users(id)
+            )
+        """)
         await db.commit()
+
+
+

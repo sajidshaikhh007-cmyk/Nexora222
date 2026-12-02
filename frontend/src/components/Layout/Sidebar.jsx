@@ -1,17 +1,27 @@
 import { useLocation, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, CalendarRange, Bell, MessageSquare, ChevronLeft, ChevronRight, Settings, Zap } from 'lucide-react'
+import { LayoutDashboard, CalendarRange, Bell, MessageSquare, ChevronLeft, ChevronRight, ShieldCheck, LogOut, Zap } from 'lucide-react'
 import clsx from 'clsx'
+import { useAuth } from '../../context/AuthContext'
 
 const NAV_ITEMS = [
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { path: '/roster', label: 'Smart Roster', icon: CalendarRange },
   { path: '/alerts', label: 'Alerts & Notifications', icon: Bell },
   { path: '/chat', label: 'AI Chat', icon: MessageSquare },
+  { path: '/access', label: 'Access & Profile', icon: ShieldCheck },
 ]
 
 export default function Sidebar({ collapsed, setCollapsed }) {
   const location = useLocation()
   const navigate = useNavigate()
+  const { user, logout } = useAuth()
+
+  const initials = (user?.full_name || 'N')
+    .split(' ')
+    .map((p) => p[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase()
 
   return (
     <aside
@@ -63,19 +73,42 @@ export default function Sidebar({ collapsed, setCollapsed }) {
         })}
       </nav>
 
-      {/* Bottom */}
+      {/* Bottom: Authenticated User & Logout */}
       <div className="border-t border-[#252A2E] px-2.5 py-3 space-y-1 flex-shrink-0">
-        {!collapsed && (
-          <div className="flex items-center gap-3 px-3 py-2 rounded-xl animate-fade-in text-[#9AA5B1]">
-            <div className="w-8 h-8 rounded-full bg-[#252A2E] border border-[#343A40] flex items-center justify-center text-[#E8EEF2] text-xs font-bold flex-shrink-0">
-              M
+        {!collapsed && user && (
+          <div
+            onClick={() => navigate('/access')}
+            className="flex items-center gap-3 px-3 py-2 rounded-xl animate-fade-in text-[#9AA5B1] hover:bg-[#252A2E] cursor-pointer transition-colors"
+          >
+            <div className="w-8 h-8 rounded-full bg-[#10A37F]/20 border border-[#10A37F]/40 flex items-center justify-center text-[#34D399] text-xs font-bold flex-shrink-0">
+              {initials}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium truncate text-[#E8EEF2]">Manager</p>
-              <p className="text-xs truncate text-[#9AA5B1]">Admin</p>
+              <p className="text-sm font-medium truncate text-[#E8EEF2]">{user.full_name}</p>
+              <p className="text-[11px] truncate text-[#9AA5B1]">
+                {user.employee_id || 'No ID'} · <span className="uppercase text-[#34D399] font-semibold">{user.role}</span>
+              </p>
             </div>
-            <Settings className="w-4 h-4 cursor-pointer hover:text-[#E8EEF2] transition-colors" />
+            <button
+              onClick={(e) => {
+                e.stopPropagation()
+                logout()
+              }}
+              title="Sign Out"
+              className="p-1 rounded-lg hover:bg-[#343A40] hover:text-red-400 transition-colors"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
           </div>
+        )}
+        {collapsed && (
+          <button
+            onClick={logout}
+            title="Sign Out"
+            className="w-full flex items-center justify-center p-2 rounded-xl transition-colors text-[#9AA5B1] hover:bg-[#252A2E] hover:text-red-400"
+          >
+            <LogOut className="w-4 h-4" />
+          </button>
         )}
         <button
           onClick={() => setCollapsed(!collapsed)}

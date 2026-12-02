@@ -1,9 +1,29 @@
 import axios from 'axios'
 
+export const AUTH_TOKEN_KEY = 'nexora-auth-token'
+
 const api = axios.create({
-  baseURL: 'http://localhost:8000',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000',
   timeout: 30000,
 })
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem(AUTH_TOKEN_KEY)
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
+  return config
+})
+
+export const authApi = {
+  getConfig: () => api.get('/api/auth/config'),
+  register: (data) => api.post('/api/auth/register', data),
+  login: (data) => api.post('/api/auth/login', data),
+  me: () => api.get('/api/auth/me'),
+  updateMe: (data) => api.patch('/api/auth/me', data),
+  listProfiles: () => api.get('/api/auth/profiles'),
+  updateRole: (userId, role) => api.patch(`/api/auth/profiles/${userId}/role`, { role }),
+}
 
 export const employeesApi = {
   getAll: () => api.get('/api/employees/'),
@@ -28,6 +48,9 @@ export const alertsApi = {
 
 export const chatApi = {
   createSession: () => api.post('/api/chat/session'),
+  listSessions: () => api.get('/api/chat/sessions'),
+  deleteSession: (sessionId) => api.delete(`/api/chat/session/${sessionId}`),
+  getMemory: (sessionId) => api.get(`/api/chat/memory/${sessionId}`),
   uploadDoc: (sessionId, formData) => api.post(`/api/chat/upload-doc?session_id=${sessionId}`, formData),
   sendMessage: (data) => api.post('/api/chat/message', data),
   getHistory: (sessionId) => api.get(`/api/chat/history/${sessionId}`),

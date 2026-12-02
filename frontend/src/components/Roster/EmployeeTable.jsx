@@ -109,20 +109,28 @@ export default function EmployeeTable({ employees, dark, onEdit, onDelete, loadi
                   </div>
                 </td>
                 <td className="px-4 py-3">
-                  <div className="flex items-center gap-1">
-                    <button
-                      onClick={() => onEdit(emp)}
-                      className={clsx('p-1.5 rounded-lg transition-colors', dark ? 'hover:bg-gray-700 text-gray-400 hover:text-blue-400' : 'hover:bg-blue-50 text-gray-400 hover:text-blue-500')}
-                    >
-                      <Pencil className="w-4 h-4" />
-                    </button>
-                    <button
-                      onClick={() => onDelete(emp.id)}
-                      className={clsx('p-1.5 rounded-lg transition-colors', dark ? 'hover:bg-gray-700 text-gray-400 hover:text-red-400' : 'hover:bg-red-50 text-gray-400 hover:text-red-500')}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
+                  {(onEdit || onDelete) ? (
+                    <div className="flex items-center gap-1">
+                      {onEdit && (
+                        <button
+                          onClick={() => onEdit(emp)}
+                          className={clsx('p-1.5 rounded-lg transition-colors', dark ? 'hover:bg-gray-700 text-gray-400 hover:text-blue-400' : 'hover:bg-blue-50 text-gray-400 hover:text-blue-500')}
+                        >
+                          <Pencil className="w-4 h-4" />
+                        </button>
+                      )}
+                      {onDelete && (
+                        <button
+                          onClick={() => onDelete(emp.id)}
+                          className={clsx('p-1.5 rounded-lg transition-colors', dark ? 'hover:bg-gray-700 text-gray-400 hover:text-red-400' : 'hover:bg-red-50 text-gray-400 hover:text-red-500')}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      )}
+                    </div>
+                  ) : (
+                    <span className="text-xs text-gray-500">View only</span>
+                  )}
                 </td>
               </tr>
             ))}
